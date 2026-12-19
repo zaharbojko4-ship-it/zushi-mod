@@ -14,7 +14,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack mod archive
-        run: unzip -o zushi-zushi-no-mi-forge-1.20.1-v2.zip -x '.github/*'
+        run: |
+          unzip -o zushi-zushi-no-mi-forge-1.20.1-v2.zip -x '.github/*'
+          sed -i 's/setHurtEntities/setHurtsEntities/g' src/main/java/ua/onepiece/zushizushi/entity/MeteorEntity.java src/main/java/ua/onepiece/zushizushi/power/GravityAbilities.java
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -37,4 +39,3 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
-            
